@@ -5,8 +5,8 @@ Este repositorio contiene el desarrollo de un cliente móvil responsivo desarrol
 ## 🏗️ Arquitectura y Diseño de Software
 La aplicación implementa una arquitectura basada en el patrón **Modelo-Vista-Controlador (MVC)**, garantizando una separación clara de responsabilidades:
 
-* [cite_start]**Model:** Clases POJO (`Product`, `OrderRequest`) serializadas con **Gson** y gestión de estado mediante un `CartManager` (Singleton) con persistencia en `SharedPreferences`[cite: 59, 60].
-* [cite_start]**View:** Interfaces dinámicas implementadas en XML mediante `RecyclerView` para optimizar el rendimiento en listas extensas[cite: 57, 58].
+* **Model:** Clases POJO (`Product`, `OrderRequest`) serializadas con **Gson** y gestión de estado mediante un `CartManager` (Singleton) con persistencia en `SharedPreferences`[cite: 59, 60].
+* **View:** Interfaces dinámicas implementadas en XML mediante `RecyclerView` para optimizar el rendimiento en listas extensas[cite: 57, 58].
 * **Controller:** Actividades que orquestan la lógica de negocio y la navegación mediante `Intents`.
 
 
@@ -14,9 +14,9 @@ La aplicación implementa una arquitectura basada en el patrón **Modelo-Vista-C
 ## 🚀 Funcionalidades Implementadas
 
 * **Catálogo e Interacción:** Visualización de stock y navegación detallada de productos.
-* [cite_start]**Gestión de Carrito:** Persistencia de artículos entre sesiones mediante almacenamiento clave-valor local[cite: 59, 60].
-* [cite_start]**Integración Geoespacial:** Uso de **Google Maps API** para localizar el almacén físico en relación con la ubicación actual del usuario[cite: 24, 25].
-* [cite_start]**Panel Administrativo:** Módulo protegido (Login) para personal autorizado que permite operaciones **CRUD** (Crear, Editar, Eliminar) directamente en el servidor[cite: 27, 28].
+* **Gestión de Carrito:** Persistencia de artículos entre sesiones mediante almacenamiento clave-valor local[cite: 59, 60].
+* **Integración Geoespacial:** Uso de **Google Maps API** para localizar el almacén físico en relación con la ubicación actual del usuario[cite: 24, 25].
+* **Panel Administrativo:** Módulo protegido (Login) para personal autorizado que permite operaciones **CRUD** (Crear, Editar, Eliminar) directamente en el servidor[cite: 27, 28].
 
 ## 🛠️ Tecnologías Utilizadas
 * [cite_start]**Retrofit:** Cliente para el consumo asíncrono de la API REST[cite: 7].
