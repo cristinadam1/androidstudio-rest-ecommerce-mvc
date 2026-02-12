@@ -1,47 +1,48 @@
 # Mobile Client for RESTful eCommerce Service (Android Studio)
 
-Este repositorio contiene el desarrollo de un cliente móvil responsivo desarrollado en **Java/Android**, integrado con un backend RESTful para la gestión de un catálogo comercial, carrito de compras y geolocalización.
+Este proyecto consiste en el desarrollo de una aplicación móvil nativa para Android que actúa como cliente de un servicio web RESTful de comercio electrónico. La solución integra gestión de inventario, procesos de compra y servicios de geolocalización.
 
-## 🏗️ Arquitectura y Diseño de Software
-La aplicación implementa una arquitectura basada en el patrón **Modelo-Vista-Controlador (MVC)**, garantizando una separación clara de responsabilidades:
+## 🏗️ Arquitectura del Sistema
+La aplicación sigue el patrón de diseño **Modelo-Vista-Controlador (MVC)** para garantizar una separación clara de responsabilidades:
 
-* **Model:** Clases POJO (`Product`, `OrderRequest`) serializadas con **Gson** y gestión de estado mediante un `CartManager` (Singleton) con persistencia en `SharedPreferences`[cite: 59, 60].
-* **View:** Interfaces dinámicas implementadas en XML mediante `RecyclerView` para optimizar el rendimiento en listas extensas[cite: 57, 58].
-* **Controller:** Actividades que orquestan la lógica de negocio y la navegación mediante `Intents`.
+* **Modelo (Model):** Define la estructura de datos (`Product`, `OrderRequest`, `OrderResponse`). Utiliza **Gson** para la serialización JSON y una clase `CartManager` (Singleton) que emplea **SharedPreferences** para la persistencia del carrito de compras.
+* **Vista (View):** Diseñada mediante archivos XML en `res/layout`, utilizando componentes como `RecyclerView` para una visualización eficiente de listas.
+* **Controlador (Controller):** Las `Activities` gestionan la lógica de interacción, la comunicación asíncrona mediante **Retrofit** y la navegación entre pantallas con `Intents`.
+
+## 🚀 Funcionalidades Principales
+
+* **Catálogo e Interacción:** Visualización dinámica de productos y detalles individuales.
+* **Gestión de Carrito:** Persistencia de artículos entre sesiones de usuario.
+* **Proceso de Checkout:** Envío de pedidos al servidor REST mediante peticiones asíncronas.
+* **Geolocalización:** Integración con **Google Maps API** para localizar puntos de venta físicos y mostrar la ubicación del usuario.
+* **Gestión Administrativa:** Panel protegido por credenciales que permite realizar operaciones **CRUD** (Crear, Editar, Eliminar) en el catálogo de productos.
+
+## 🛠️ Tecnologías y Dependencias
+* **Android Studio:** Entorno de desarrollo (Java).
+* **Retrofit 2:** Cliente para el consumo de la API REST.
+* **Gson:** Conversión de objetos Java a JSON.
+* **Google Maps SDK:** Implementación de mapas y geoposicionamiento.
+* **JUnit:** Pruebas unitarias para validar la lógica de negocio.
 
 
-
-## 🚀 Funcionalidades Implementadas
-
-* **Catálogo e Interacción:** Visualización de stock y navegación detallada de productos.
-* **Gestión de Carrito:** Persistencia de artículos entre sesiones mediante almacenamiento clave-valor local[cite: 59, 60].
-* **Integración Geoespacial:** Uso de **Google Maps API** para localizar el almacén físico en relación con la ubicación actual del usuario[cite: 24, 25].
-* **Panel Administrativo:** Módulo protegido (Login) para personal autorizado que permite operaciones **CRUD** (Crear, Editar, Eliminar) directamente en el servidor[cite: 27, 28].
-
-## 🛠️ Tecnologías Utilizadas
-* [cite_start]**Retrofit:** Cliente para el consumo asíncrono de la API REST[cite: 7].
-* [cite_start]**Gson:** Conversión de datos JSON a objetos Java[cite: 7].
-* [cite_start]**Google Maps SDK:** Visualización de mapas y marcadores[cite: 23].
-* **JUnit:** Pruebas unitarias para validar la lógica del carrito y pedidos.
 
 ## 🗂️ Estructura del Repositorio
 
-El proyecto se organiza en dos bloques principales:
+El repositorio está organizado siguiendo los requisitos de entrega del proyecto:
 
-* 📂 **`AppSource/`**: Contiene el código fuente completo ejecutable en Android Studio.
-    * `src/main/java`: Organización por paquetes (`adapters`, `api`, `managers`, `models`, `views`).
-    * `src/main/res`: Recursos visuales y layouts.
-* 📂 **`Docs and Tests/`**: Documentación complementaria y reportes de calidad.
-    * [cite_start]`Manual de usuario.pdf`: Guía de uso de la aplicación[cite: 51].
-    * [cite_start]`Documentación técnica.pdf`: Detalles de arquitectura y diagramas de clase[cite: 53].
-    * `javadoc/`: Documentación generada automáticamente del código fuente.
-    * [cite_start]`Pruebas/`: Reportes de tests unitarios y archivos de prueba (`TestLogicaCarrito`, `TestPedido`, etc.)[cite: 55].
+* 📂 **`AppSource/`**: Contiene el código fuente completo listo para ser ejecutado en Android Studio.
+    * `src/main/java`: Paquetes organizados en `adapters`, `api`, `managers`, `models` y `views`.
+    * `src/main/res`: Recursos XML de layout, menús y valores.
+* 📂 **`Docs and Tests/`**: Documentación complementaria y validación de software.
+    * `Manual de usuario.pdf`: Instrucciones detalladas de uso.
+    * `Documentación técnica.pdf`: Detalles de arquitectura, diagramas de clases y flujo de datos.
+    * `javadoc/`: Documentación técnica generada del código fuente.
+    * `Pruebas/`: Reportes de tests unitarios y archivos de prueba (`TestLogicaCarrito`, `TestPedido`, `TestProducto`).
 
-## 📡 Endpoints Consumidos
-La aplicación interactúa con los siguientes servicios del servidor:
+## 📡 Endpoints Utilizados
 * `GET /api/products`: Obtención del catálogo.
-* `POST /api/carts`: Procesamiento de pedidos de compra.
-* `POST/PUT/DELETE /api/products`: Gestión administrativa del inventario (requiere autenticación).
+* `POST /api/carts`: Envío de pedidos de compra.
+* `POST/PUT/DELETE /api/products`: Gestión del inventario (requiere autenticación).
 
 ---
 **Autor:** [cristinadam1](https://github.com/cristinadam1)
