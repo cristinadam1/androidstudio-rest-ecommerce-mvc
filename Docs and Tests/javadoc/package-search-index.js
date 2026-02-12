@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"com.cristina.carritocompras.adapters"},{"l":"com.cristina.carritocompras.api"},{"l":"com.cristina.carritocompras.managers"},{"l":"com.cristina.carritocompras.models"},{"l":"com.cristina.carritocompras.views"}];updateSearchResults();
